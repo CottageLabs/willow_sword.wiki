@@ -2,13 +2,19 @@
 
 Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDProfile.html)
 
-1. GET Hyrax get service document
+1. **GET** Hyrax get service document
     ```
     https://hyrax.digitalnest.co.uk/sword/service_document
     ```
-    HEADERS (optional)
+    HEADERS
     ```
     Content-Type: application/xml
+    ```
+    CURL REQUEST
+    ```
+    curl --request GET \
+    --url https://hyrax.digitalnest.co.uk/sword/service_document \
+    --header 'Content-Type: application/xml'
     ```
     RESPONSE
     ```
@@ -33,3 +39,50 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
         </workspace>
     </service>
     ```
+
+2. **GET** Hyrax get collection 
+    ```
+    https://hyrax.digitalnest.co.uk/sword/collections/default
+    ```
+    HEADERS
+    ```
+    Content-Type: application/xml
+    ```
+    CURL REQUEST
+    ```
+    curl --request GET \
+    --url https://hyrax.digitalnest.co.uk/sword/collections/default \
+    --header 'Content-Type: application/xml'
+    ```
+    EXAMPLE RESPONSE
+    ```
+    200 OK
+
+    <feed xmlns="http://www.w3.org/2005/Atom">
+      <title>Default collection</title>
+      <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works"/>
+      <entry>
+        <content rel="src" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/dn39x152w"/>
+        <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/dn39x152w/file_sets"/>
+      </entry>
+      <entry>
+        <content rel="src" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/1g05fb60f"/>
+        <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/1g05fb60f/file_sets"/>
+      </entry>
+      <entry>
+        <content rel="src" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/jh343s28d"/>
+        <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/jh343s28d/file_sets"/>
+      </entry>
+      <entry>
+        <content rel="src" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/z316q156s"/>
+        <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/z316q156s/file_sets"/>
+      </entry>
+      <entry>
+        <content rel="src" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/44558d285"/>
+        <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/44558d285/file_sets"/>
+      </entry>
+    </feed>
+    ```
+
+3.  **POST** Hyrax new work - metadata only 
+    
