@@ -17,8 +17,8 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     CURL REQUEST
     ```
     curl --request GET \
-    --url https://hyrax.digitalnest.co.uk/sword/service_document \
-    --header 'Content-Type: application/xml'
+      --url https://hyrax.digitalnest.co.uk/sword/service_document \
+      --header 'Content-Type: application/xml'
     ```
     EXAMPLE RESPONSE
     ```
@@ -58,8 +58,8 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     CURL REQUEST
     ```
     curl --request GET \
-    --url https://hyrax.digitalnest.co.uk/sword/collections/default \
-    --header 'Content-Type: application/xml'
+      --url https://hyrax.digitalnest.co.uk/sword/collections/default \
+      --header 'Content-Type: application/xml'
     ```
     EXAMPLE RESPONSE
     ```
@@ -114,8 +114,8 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
       --header 'Content-Type: application/xml' \
       --header 'In-Progress: false' \
       --header 'On-Behalf-Of: hyrax@testinstance' \
-      --header 'Packaging: application/atom+xml;type=entry'
-    --data-binary @dc.xml
+      --header 'Packaging: application/atom+xml;type=entry' \
+      --data-binary @dc.xml
     ```
     EXAMPLE RESPONSE
     ```
@@ -128,7 +128,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     </feed>
     ```
 
-4. POST Hyrax new work - DC metadata and file in zip 
+4. **POST** Hyrax new work - DC metadata and file in zip 
     ```
     https://hyrax.digitalnest.co.uk/sword/collections/default/works
     ```
@@ -141,7 +141,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     Content-Disposition: attachment; filename=testPackage.zip
     ```
     BODY<br/>
-    binary file [testpackage.zip](https://github.com/CottageLabs/willow_sword/blob/master/spec/fixtures/testPackage.zip)
+    binary file [testpackage.zip](https://github.com/CottageLabs/willow_sword/blob/master/spec/fixtures/testPackage.zip). The zip file should contain a metadata file called _metadata.xml_
 
     CURL REQUEST
     ```
@@ -151,8 +151,8 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
       --header 'Content-Type: application/zip' \
       --header 'In-Progress: false' \
       --header 'On-Behalf-Of: hyrax@testinstance' \
-      --header 'Packaging: http://purl.org/net/sword/package/BagIt'
-      --data-binary @testpackage.zip
+      --header 'Packaging: http://purl.org/net/sword/package/BagIt' \
+      --data-binary @testPackage.zip
 
     ```
     EXAMPLE RESPONSE
@@ -163,5 +163,41 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
       <title>Test record 3</title>
       <content rel="src" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/2z10wq20d"/>
       <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/2z10wq20d/file_sets"/>
+    </feed>
+    ```
+
+5. **POST** Hyrax new work - binary deposit with a bagit zip file 
+    ```
+    https://hyrax.digitalnest.co.uk/sword/collections/default/works
+    ```
+    HEADERS
+    ```
+    Content-Type: application/zip
+    Packaging: http://purl.org/net/sword/package/BagIt
+    Content-Disposition: attachment; filename=testPackage1InBagit.zip
+    Content-MD5: c058e3a3eba263df481ebf69ba2305f7
+    ```
+    BODY<br/>
+    binary file [zip file of testPackageInBagit](https://github.com/CottageLabs/willow_sword/tree/master/spec/fixtures/testPackageInBagit). The data should contain a metadata file called _metadata.xml_
+
+    CURL REQUEST
+    ```
+    curl --request POST \
+      --url https://hyrax.digitalnest.co.uk/sword/collections/default/works \
+      --header 'Content-Disposition: attachment; filename=testPackage1InBagit.zip' \
+      --header 'Content-MD5: c058e3a3eba263df481ebf69ba2305f7' \
+      --header 'Content-Type: application/zip' \
+      --header 'Packaging: http://purl.org/net/sword/package/BagIt' \
+      --data-binary @testPackageInBagit.zip
+
+    ```
+    EXAMPLE RESPONSE
+    ```
+    201 Created
+
+    <feed xmlns="http://www.w3.org/2005/Atom">
+      <title>Test record 1</title>
+      <content rel="src" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s"/>
+      <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets"/>
     </feed>
     ```
