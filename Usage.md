@@ -47,7 +47,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
 
 2. **GET** Hyrax get collection 
     ```
-    /sword/collections/[:id] 
+    /sword/collections/[collection_id] 
     Example: https://hyrax.digitalnest.co.uk/sword/collections/default
     ```
     Note: If not supporting collections use _default_ as id <br/>
@@ -96,7 +96,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
 
 3.  **POST** Hyrax new work - metadata only 
     ```
-    /sword/collections/[:id]/works
+    /sword/collections/[collection_id]/works
     Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works
     ```
     HEADERS
@@ -134,8 +134,8 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
 
 4. **GET** Hyrax get work with only metadata 
     ```
-    https://hyrax.digitalnest.co.uk/sword/collections/default/works/jm214p12r
-
+    /sword/collections/[collection_id]/works/[work_id]
+    Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works/jm214p12r
     ```
     HEADERS
     ```
@@ -173,7 +173,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
 
 5. **POST** Hyrax new work - DC metadata and file in zip 
     ```
-    /sword/collections/[:id]/works
+    /sword/collections/[collection_id]/works
     Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works
     ```
     HEADERS
@@ -212,7 +212,8 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
 
 6. **GET** Hyrax get work 
     ```
-    https://hyrax.digitalnest.co.uk/sword/collections/default/works/2z10wq20d
+    /sword/collections/[collection_id]/works/[work_id]
+    Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works/2z10wq20d
 
     ```
     HEADERS
@@ -256,7 +257,8 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
 
 7. **GET**  Hyrax get work that doesn't exist 
     ```
-    https://hyrax.digitalnest.co.uk/sword/collections/default/works/bn999672vdf
+    /sword/collections/[collection_id]/works/[work_id]
+    Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works/bn999672vdf
     ```
     HEADERS
     ```
@@ -287,7 +289,8 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
 
 8. **POST** Hyrax new work - binary deposit with a bagit zip file 
     ```
-    https://hyrax.digitalnest.co.uk/sword/collections/default/works
+    /sword/collections/[collection_id]/works
+    Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works
     ```
     HEADERS
     ```
