@@ -99,6 +99,9 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     /sword/collections/[collection_id]/works
     Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works
     ```
+    NOTE <br/>
+    The collection need not exist. The work is not added to the collection. No check is done to the collection id.
+
     HEADERS
     ```
     Content-Type: application/xml
@@ -325,7 +328,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     ```
 
 9. **POST** Hyrax add file to existing work <br/>
-    Note: creates new file set with file
+    Note: creates new file set with file and associates it to work
     ```
     /sword/collections/[collection_id]/works/[work_id]/file_sets
     Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets
@@ -378,6 +381,9 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     /sword/collections/[collection_id]/works/[work_id]/file_sets/[file_set_id]
     Example: http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets/73666450z
     ```
+    NOTE <br/>
+    No check is done to the collection id or work id. Just the file set id needs to exist
+
     HEADERS
     ```
     ```
@@ -402,3 +408,33 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     </feed>
     ```
 
+11. **PUT** Hyrax update file set metadata
+    ```
+    /sword/collections/[collection_id]/works/[work_id]/file_sets/file_set_id
+    Example: https://hyrax.digitalnest.co.uk/sword/collections/col1/works/5425k968s/file_sets/73666450z
+    ```
+    NOTE <br/>
+    No check is done to the collection id or work id. Just the file set id needs to exist
+
+    HEADERS
+    ```
+    Content-Type: application/xml
+    Packaging: application/atom+xml;type=entry
+    Content-Disposition: attachment; filename=file_metadata.xml
+    ```
+    BODY<br/>
+    binary file [file metadata in dublin core](https://github.com/CottageLabs/willow_sword/blob/master/spec/fixtures/dc.xml).
+
+    CURL REQUEST
+    ```
+    curl --request POST \
+      --url https://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets \
+      --header 'Content-Disposition: attachment; filename=file_metadata.xml' \
+      --header 'Content-Type: application/xml' \
+      --header 'Packaging: application/atom+xml;type=entry'
+      --data-binary @file_metadata.xml
+    ```
+    EXAMPLE RESPONSE
+    ```
+    200 OK
+    ```
