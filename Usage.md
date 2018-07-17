@@ -323,3 +323,51 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
       <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets"/>
     </feed>
     ```
+
+9. **POST** Hyrax add file to existing work
+    ```
+    /sword/collections/[collection_id]/works/[work_id]/file_sets
+    Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets
+    ```
+    HEADERS
+    ```
+    Content-Type: application/pdf
+    Packaging: http://purl.org/net/sword/package/Binary
+    In-Progress: false
+    On-Behalf-Of: hyrax@testinstance
+    Content-MD5: 605ae7a8a167bf2bfe031bf3f7378012
+    Content-Disposition: attachment; filename=Swordv2Spec.pdf
+    ```
+    BODY<br/>
+    binary file [Swordv2Spec.pdf](https://github.com/CottageLabs/willow_sword/blob/master/spec/fixtures/testPackageInBagit/data/Swordv2Spec.pdf).
+
+    CURL REQUEST
+    ```
+    curl --request POST \
+      --url https://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets \
+      --header 'Content-Disposition: attachment; filename=dSwordv2Spec.pdf' \
+      --header 'Content-MD5: 605ae7a8a167bf2bfe031bf3f7378012' \
+      --header 'Content-Type: application/pdf' \
+      --header 'In-Progress: false' \
+      --header 'On-Behalf-Of: hyrax@testinstance' \
+      --header 'Packaging: http://purl.org/net/sword/package/Binary'
+      --data-binary @Swordv2Spec.pdf
+    ```
+    EXAMPLE RESPONSE
+    ```
+    200 OK
+
+    <feed xmlns="http://www.w3.org/2005/Atom">
+        <title>Test record 1</title>
+        <content rel="src" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s"/>
+        <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets"/>
+        <entry>
+            <content rel="src" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets/2227mp645"/>
+            <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets/2227mp645"/>
+        </entry>
+        <entry>
+            <content rel="src" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets/73666450z"/>
+            <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets/73666450z"/>
+        </entry>
+    </feed>
+    ```
