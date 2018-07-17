@@ -5,7 +5,8 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
 
 1. **GET** Hyrax get service document
     ```
-    https://hyrax.digitalnest.co.uk/sword/service_document
+    /sword/service_document
+    Example: https://hyrax.digitalnest.co.uk/sword/service_document
     ```
     HEADERS
     ```
@@ -46,8 +47,10 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
 
 2. **GET** Hyrax get collection 
     ```
-    https://hyrax.digitalnest.co.uk/sword/collections/default
+    /sword/collections/[:id] 
+    Example: https://hyrax.digitalnest.co.uk/sword/collections/default
     ```
+    Note: If not supporting collections use _default_ as id <br/>
     HEADERS
     ```
     Content-Type: application/xml
@@ -93,7 +96,8 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
 
 3.  **POST** Hyrax new work - metadata only 
     ```
-    https://hyrax.digitalnest.co.uk/sword/collections/default/works
+    /sword/collections/[:id]/works
+    Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works
     ```
     HEADERS
     ```
@@ -128,9 +132,49 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     </feed>
     ```
 
-4. **POST** Hyrax new work - DC metadata and file in zip 
+4. **GET** Hyrax get work with only metadata 
     ```
-    https://hyrax.digitalnest.co.uk/sword/collections/default/works
+    https://hyrax.digitalnest.co.uk/sword/collections/default/works/jm214p12r
+
+    ```
+    HEADERS
+    ```
+    ```
+    BODY
+    ```
+    ```
+    CURL REQUEST
+    ```
+    curl --request GET \
+      --url https://hyrax.digitalnest.co.uk/sword/collections/default/works/jm214p12r
+    ```
+    EXAMPLE RESPONSE
+    ```
+    200 OK
+
+    <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+        <title>Title, Test record with only metadata</title>
+        <content rel="src" href="http://hyrax.digitalnest.co.uk/sword/collections/col1/works/jm214p12r"/>
+        <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/col1/works/jm214p12r/file_sets"/>
+        <dc:title>Title</dc:title>
+        <dc:title>Test record with only metadata</dc:title>
+        <dc:creator>Anusha</dc:creator>
+        <dc:contributor>The dublin core generator</dc:contributor>
+        <dc:description>This is a test dc record to test the dc crosswalk and creation of a metadata only record</dc:description>
+        <dc:license>https://creativecommons.org/licenses/by/4.0/</dc:license>
+        <dc:publisher>Digital Nest</dc:publisher>
+        <dc:subject>Crosswalk</dc:subject>
+        <dc:subject>Sword</dc:subject>
+        <dc:language>English</dc:language>
+        <dc:identifier>pubs:12345678</dc:identifier>
+        <dc:source>http://sword.digitalnest.com</dc:source>
+    </feed>
+    ```
+
+5. **POST** Hyrax new work - DC metadata and file in zip 
+    ```
+    /sword/collections/[:id]/works
+    Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works
     ```
     HEADERS
     ```
@@ -166,7 +210,82 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     </feed>
     ```
 
-5. **POST** Hyrax new work - binary deposit with a bagit zip file 
+6. **GET** Hyrax get work 
+    ```
+    https://hyrax.digitalnest.co.uk/sword/collections/default/works/2z10wq20d
+
+    ```
+    HEADERS
+    ```
+    ```
+    BODY
+    ```
+    ```
+    CURL REQUEST
+    ```
+    curl --request GET \
+      --url https://hyrax.digitalnest.co.uk/sword/collections/default/works/2z10wq20d
+    ```
+    EXAMPLE RESPONSE
+    ```
+    200 OK
+
+    <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+        <title>Test record 3</title>
+        <content rel="src" href="http://hyrax.digitalnest.co.uk/sword/collections/col1/works/2z10wq20d"/>
+        <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/col1/works/2z10wq20d/file_sets"/>
+        <entry>
+            <content rel="src" href="http://hyrax.digitalnest.co.uk/sword/collections/col1/works/2z10wq20d/file_sets/4x51hj00j"/>
+            <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/col1/works/2z10wq20d/file_sets/4x51hj00j"/>
+        </entry>
+        <dc:title>Test record 3</dc:title>
+        <dc:creator>Anusha Ranganathan</dc:creator>
+        <dc:creator>Another creator</dc:creator>
+        <dc:creator>Yet another creator</dc:creator>
+        <dc:contributor>John Smith</dc:contributor>
+        <dc:description>This is a test dc record to test the dc crosswalk</dc:description>
+        <dc:license>https://creativecommons.org/licenses/by/4.0/</dc:license>
+        <dc:publisher>Digital Nest</dc:publisher>
+        <dc:subject>Crosswalk</dc:subject>
+        <dc:subject>Sword</dc:subject>
+        <dc:language>English</dc:language>
+        <dc:identifier>pubs:1234</dc:identifier>
+        <dc:source>http://sword.digitalnest.com</dc:source>
+    </feed>
+    ```
+
+7. **GET**  Hyrax get work that doesn't exist 
+    ```
+    https://hyrax.digitalnest.co.uk/sword/collections/default/works/bn999672vdf
+    ```
+    HEADERS
+    ```
+    ```
+    BODY
+    ```
+    ```
+    CURL REQUEST
+    ```
+    curl --request GET \
+      --url https://hyrax.digitalnest.co.uk/sword/collections/default/works/bn999672vdf
+    ```
+    EXAMPLE RESPONSE
+    ```
+    400 Bad Request
+
+    <sword:error xmlns:sword="http://purl.org/net/sword/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom" href="http://purl.org/net/sword/error/ErrorBadRequest">
+      <author>
+        <name>Sword v2 server</name>
+      </author>
+      <title>ERROR</title>
+      <updated>2018-07-16T23:38:51Z</updated>
+      <generator uri="https://example.org/sword-app/" version="0.1">sword@example.org</generator>
+      <summary>Server cannot find work with id bn999672vdf</summary>
+      <sword:treatment>processing failed</sword:treatment>
+    </sword:error>
+    ```
+
+8. **POST** Hyrax new work - binary deposit with a bagit zip file 
     ```
     https://hyrax.digitalnest.co.uk/sword/collections/default/works
     ```
