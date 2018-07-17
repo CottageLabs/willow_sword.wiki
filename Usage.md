@@ -11,13 +11,16 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     ```
     Content-Type: application/xml
     ```
+    BODY
+    ```
+    ```
     CURL REQUEST
     ```
     curl --request GET \
     --url https://hyrax.digitalnest.co.uk/sword/service_document \
     --header 'Content-Type: application/xml'
     ```
-    RESPONSE
+    EXAMPLE RESPONSE
     ```
     200 OK
 
@@ -48,6 +51,9 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     HEADERS
     ```
     Content-Type: application/xml
+    ```
+    BODY
+    ```
     ```
     CURL REQUEST
     ```
@@ -86,4 +92,38 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     ```
 
 3.  **POST** Hyrax new work - metadata only 
-    
+    ```
+    https://hyrax.digitalnest.co.uk/sword/collections/default/works
+    ```
+    HEADERS
+    ```
+    Content-Type: application/xml
+    Packaging: application/atom+xml;type=entry
+    In-Progress: false
+    On-Behalf-Of: hyrax@testinstance
+    Content-Disposition: attachment; filename=metadata.xml
+    ```
+    BODY<br/>
+    binary file [dc.xml](https://github.com/CottageLabs/willow_sword/blob/master/spec/fixtures/dc.xml)
+
+    CURL REQUEST
+    ```
+    curl --request POST \
+      --url https://hyrax.digitalnest.co.uk/sword/collections/default/works \
+      --header 'Content-Disposition: attachment; filename=metadata.xml' \
+      --header 'Content-Type: application/xml' \
+      --header 'In-Progress: false' \
+      --header 'On-Behalf-Of: hyrax@testinstance' \
+      --header 'Packaging: application/atom+xml;type=entry'
+    --data-binary @dc.xml
+    ```
+    EXAMPLE RESPONSE
+    ```
+    201 Created
+
+    <feed xmlns="http://www.w3.org/2005/Atom">
+      <title>Title, Test record with only metadata</title>
+      <content rel="src" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/jm214p12r"/>
+      <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/jm214p12r/file_sets"/>
+    </feed>
+    ```
