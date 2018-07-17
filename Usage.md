@@ -1,4 +1,5 @@
 ## Sword V2 end points serviced by the willow_sword engine
+### Integrator: Hyrax V2
 
 Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDProfile.html)
 
