@@ -324,7 +324,8 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     </feed>
     ```
 
-9. **POST** Hyrax add file to existing work
+9. **POST** Hyrax add file to existing work <br/>
+    Note: creates new file set with file
     ```
     /sword/collections/[collection_id]/works/[work_id]/file_sets
     Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets
@@ -371,3 +372,33 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
         </entry>
     </feed>
     ```
+
+10. **GET**  Hyrax get file set metadata for file set in work
+    ```
+    /sword/collections/[collection_id]/works/[work_id]/file_sets/[file_set_id]
+    Example: http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets/73666450z
+    ```
+    HEADERS
+    ```
+    ```
+    BODY
+    ```
+    ```
+    CURL REQUEST
+    ```
+    curl --request GET \
+      --url https://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets/73666450z
+    ```
+    EXAMPLE RESPONSE
+    ```
+    200 OK
+
+    <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+        <title>Swordv2Spec.pdf</title>
+        <content rel="src" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets/73666450z"/>
+        <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets/73666450z"/>
+        <dc:title>Swordv2Spec.pdf</dc:title>
+        <dc:creator>batchuser@example.com</dc:creator>
+    </feed>
+    ```
+
