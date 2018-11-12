@@ -190,6 +190,8 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
         In-Progress: false
         On-Behalf-Of: hyrax@testinstance
         ```
+
+        FIELDS <br/>
         Field name: atom<br/>
         Field value: file [dc.xml](https://github.com/CottageLabs/willow_sword/blob/master/spec/fixtures/dc.xml) or xml data as string 
 
@@ -276,7 +278,8 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
         Field name: atom <br/>
         Field value: file dc.xml or xml data as string <br/><br/>
         Field name: payload<br/>
-        Field value: file [testpackage.zip](https://github.com/CottageLabs/willow_sword/blob/master/spec/fixtures/testPackage.zip). If the zip file contains a metadata file called _metadata.xml_, it will overwrite the metadata sent with the form.
+        Field value: file [testpackage.zip](https://github.com/CottageLabs/willow_sword/blob/master/spec/fixtures/testPackage.zip). <br/>
+        If the zip file contains a metadata file called _metadata.xml_, it will overwrite the metadata sent with the form.
 
         CURL REQUEST
         ```
@@ -316,8 +319,6 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
         On-Behalf-Of: hyrax@testinstance
         ```
         FIELDS<br/>
-        Field name: atom<br/>
-        Field value: file dc.xml or xml data as string<br/><br/>
         Field name: payload<br/>
         Field value: file [testpackage.zip](https://github.com/CottageLabs/willow_sword/blob/master/spec/fixtures/testPackage.zip).
 
