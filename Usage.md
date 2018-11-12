@@ -172,7 +172,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     2. #### Add new work: Metadata only (form-data)     
         METHOD
         ```
-        POST binary data
+        POST multi-part form data
         ```
         ENDPOINT  
         ```
