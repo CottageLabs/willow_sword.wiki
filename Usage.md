@@ -3,7 +3,12 @@
 
 Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDProfile.html)
 
-1. **GET** Hyrax get service document
+1. #### Get service document
+    METHOD
+    ```
+    GET
+    ```
+    ENDPOINT    
     ```
     /sword/service_document
     Example: https://hyrax.digitalnest.co.uk/sword/service_document
@@ -45,7 +50,12 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     </service>
     ```
 ---
-2. **GET** Hyrax get collection 
+2. #### Get collection 
+    METHOD
+    ```
+    GET
+    ```
+    ENDPOINT
     ```
     /sword/collections/[collection_id] 
     Example: https://hyrax.digitalnest.co.uk/sword/collections/default
@@ -94,7 +104,12 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     </feed>
     ```
 ---
-3.  **POST** Hyrax new work - metadata only 
+3.  ### Hyrax: Add new work - metadata only 
+    METHOD
+    ```
+    POST binary data
+    ```
+    ENDPOINT  
     ```
     /sword/collections/[collection_id]/works
     Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works
