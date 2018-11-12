@@ -8,7 +8,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
 1. [Get service document](#get-service-document)
 2. [Get collection](#get-collection)
 3. [Add new work: metadata only (binary)](#add-new-work-metadata-only-binary)
-3b. [Add new work: Metadata only (form-data)](#add-new-work-metadata-only-form-data)
+4. [Add new work: Metadata only (form-data)](#add-new-work-metadata-only-form-data)
 4. [Add new work: DC metadata and file in zip (binary)](#add-new-work-dc-metadata-and-file-in-zip-binary)
 5. [Add new work: Metadata and file in bagit zip file (binary)](#add-new-work-metadata-and-file-in-bagit-zip-file-binary)
 6. [Get work with only metadata](#get-work-with-only-metadata)
@@ -167,7 +167,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     </feed>
     ```
 ---
-3b. #### Add new work: Metadata only (form-data) 
+4. #### Add new work: Metadata only (form-data) 
     METHOD
     ```
     POST binary data
