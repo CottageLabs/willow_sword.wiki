@@ -273,10 +273,9 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
         On-Behalf-Of: hyrax@testinstance
         ```
         FIELDS<br/>
-        Field name: atom
-        Field value: file dc.xml or xml data as string
-
-        Field name: payload
+        Field name: atom <br/>
+        Field value: file dc.xml or xml data as string <br/><br/>
+        Field name: payload<br/>
         Field value: file [testpackage.zip](https://github.com/CottageLabs/willow_sword/blob/master/spec/fixtures/testPackage.zip). If the zip file contains a metadata file called _metadata.xml_, it will overwrite the metadata sent with the form.
 
         CURL REQUEST
@@ -317,10 +316,9 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
         On-Behalf-Of: hyrax@testinstance
         ```
         FIELDS<br/>
-        Field name: atom
-        Field value: file dc.xml or xml data as string
-
-        Field name: payload
+        Field name: atom<br/>
+        Field value: file dc.xml or xml data as string<br/><br/>
+        Field name: payload<br/>
         Field value: file [testpackage.zip](https://github.com/CottageLabs/willow_sword/blob/master/spec/fixtures/testPackage.zip).
 
         CURL REQUEST
