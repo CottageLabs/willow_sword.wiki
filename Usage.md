@@ -121,7 +121,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     </feed>
     ```
 ---
-3.  Add new work: Metadata only 
+3. #### Add new work: Metadata only 
     METHOD
     ```
     POST binary data
