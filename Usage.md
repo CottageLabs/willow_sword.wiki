@@ -3,6 +3,23 @@
 
 Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDProfile.html)
 
+### Index
+
+1. [Get service document](#get-service-document)
+2. [Get collection](#get-collection)
+3. [Add new work: metadata only](#add-new-work-metadata-only)
+4. [Get work with only metadata](#get-work-with-only-metadata)
+5. [Add new work: DC metadata and file in zip](#add-new-work-dc-metadata-and-file-in-zip)
+6. [Get work with file and metadata](#get-work-with-file-and-metadata)
+7. [Get work that doesn't exist ](#get-work-that-doesnt-exist)
+8. [Add new work: Metadata and file in bagit zip file](#add-new-work-metadata-and-file-in-bagit-zip-file)
+9. [Add file to existing work](#add-file-to-existing-work)
+10. [Get file metadata](#get-file-metadata)
+11. [update file metadata](#update-file-metadata)
+
+
+### Sword Calls
+
 1. #### Get service document
     METHOD
     ```
@@ -104,7 +121,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     </feed>
     ```
 ---
-3.  ### Hyrax: Add new work - metadata only 
+3.  Add new work: Metadata only 
     METHOD
     ```
     POST binary data
@@ -150,7 +167,12 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     </feed>
     ```
 ---
-4. **GET** Hyrax get work with only metadata 
+4. #### Get work with only metadata 
+    METHOD
+    ```
+    GET
+    ```
+    ENDPOINT  
     ```
     /sword/collections/[collection_id]/works/[work_id]
     Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works/jm214p12r
@@ -189,7 +211,12 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     </feed>
     ```
 ---
-5. **POST** Hyrax new work - DC metadata and file in zip 
+5. #### Add new work: DC metadata and file in zip 
+    METHOD
+    ```
+    POST binary data
+    ```
+    ENDPOINT  
     ```
     /sword/collections/[collection_id]/works
     Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works
@@ -228,7 +255,12 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     </feed>
     ```
 ---
-6. **GET** Hyrax get work 
+6. #### Get work with file and metadata
+    METHOD
+    ```
+    GET
+    ```
+    ENDPOINT  
     ```
     /sword/collections/[collection_id]/works/[work_id]
     Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works/2z10wq20d
@@ -273,7 +305,12 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     </feed>
     ```
 ---
-7. **GET**  Hyrax get work that doesn't exist 
+7. #### Get work that doesn't exist 
+    METHOD
+    ```
+    GET
+    ```
+    ENDPOINT  
     ```
     /sword/collections/[collection_id]/works/[work_id]
     Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works/bn999672vdf
@@ -305,7 +342,12 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     </sword:error>
     ```
 ---
-8. **POST** Hyrax new work - binary deposit with a bagit zip file 
+8. #### Add new work: Metadata and file in bagit zip file 
+    METHOD
+    ```
+    POST binary data
+    ```
+    ENDPOINT  
     ```
     /sword/collections/[collection_id]/works
     Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works
@@ -342,8 +384,13 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     </feed>
     ```
 ---
-9. **POST** Hyrax add file to existing work <br/>
+9. #### Add file to existing work    
     Note: creates new file set with file and associates it to work
+    METHOD
+    ```
+    POST binary data
+    ```
+    ENDPOINT  
     ```
     /sword/collections/[collection_id]/works/[work_id]/file_sets
     Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets
@@ -391,7 +438,13 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     </feed>
     ```
 ---
-10. **GET**  Hyrax get file set metadata for file set in work
+10. #### Get file metadata    
+    Note: Returns metadata for file set in work    
+    METHOD
+    ```
+    GET
+    ```
+    ENDPOINT  
     ```
     /sword/collections/[collection_id]/works/[work_id]/file_sets/[file_set_id]
     Example: http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets/73666450z
@@ -423,7 +476,13 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     </feed>
     ```
 ---
-11. **PUT** Hyrax update file set metadata
+11. #### update file metadata    
+    Note: Updates metadata of file set     
+    METHOD
+    ```
+    PUT binary data
+    ```
+    ENDPOINT  
     ```
     /sword/collections/[collection_id]/works/[work_id]/file_sets/file_set_id
     Example: https://hyrax.digitalnest.co.uk/sword/collections/col1/works/5425k968s/file_sets/73666450z
