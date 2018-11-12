@@ -7,16 +7,15 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
 
 1. [Get service document](#get-service-document)
 2. [Get collection](#get-collection)
-3. [Add new work: metadata only](#add-new-work-metadata-only)
-4. [Get work with only metadata](#get-work-with-only-metadata)
-5. [Add new work: DC metadata and file in zip](#add-new-work-dc-metadata-and-file-in-zip)
-6. [Get work with file and metadata](#get-work-with-file-and-metadata)
-7. [Get work that doesn't exist ](#get-work-that-doesnt-exist)
-8. [Add new work: Metadata and file in bagit zip file](#add-new-work-metadata-and-file-in-bagit-zip-file)
-9. [Add file to existing work](#add-file-to-existing-work)
-10. [Get file metadata](#get-file-metadata)
-11. [update file metadata](#update-file-metadata)
-
+3. [Add new work: metadata only (binary)](#add-new-work-metadata-only-binary)
+4. [Add new work: DC metadata and file in zip (binary)](#add-new-work-dc-metadata-and-file-in-zip-binary)
+5. [Add new work: Metadata and file in bagit zip file (binary)](#add-new-work-metadata-and-file-in-bagit-zip-file-binary)
+6. [Get work with only metadata](#get-work-with-only-metadata)
+7. [Get work with file and metadata](#get-work-with-file-and-metadata)
+8. [Get work that doesn't exist ](#get-work-that-doesnt-exist)
+9. [Get file metadata](#get-file-metadata)
+10. [Add file to existing work (binary)](#add-file-to-existing-work-binary)
+11. [update file metadata (binary)](#update-file-metadata-binary)
 
 ### Sword Calls
 
@@ -121,7 +120,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     </feed>
     ```
 ---
-3. #### Add new work: Metadata only 
+3. #### Add new work: Metadata only (binary) 
     METHOD
     ```
     POST binary data
@@ -167,51 +166,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     </feed>
     ```
 ---
-4. #### Get work with only metadata 
-    METHOD
-    ```
-    GET
-    ```
-    ENDPOINT  
-    ```
-    /sword/collections/[collection_id]/works/[work_id]
-    Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works/jm214p12r
-    ```
-    HEADERS
-    ```
-    ```
-    BODY
-    ```
-    ```
-    CURL REQUEST
-    ```
-    curl --request GET \
-      --url https://hyrax.digitalnest.co.uk/sword/collections/default/works/jm214p12r
-    ```
-    EXAMPLE RESPONSE
-    ```
-    200 OK
-
-    <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dc="http://purl.org/dc/elements/1.1/">
-        <title>Title, Test record with only metadata</title>
-        <content rel="src" href="http://hyrax.digitalnest.co.uk/sword/collections/col1/works/jm214p12r"/>
-        <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/col1/works/jm214p12r/file_sets"/>
-        <dc:title>Title</dc:title>
-        <dc:title>Test record with only metadata</dc:title>
-        <dc:creator>Anusha</dc:creator>
-        <dc:contributor>The dublin core generator</dc:contributor>
-        <dc:description>This is a test dc record to test the dc crosswalk and creation of a metadata only record</dc:description>
-        <dc:license>https://creativecommons.org/licenses/by/4.0/</dc:license>
-        <dc:publisher>Digital Nest</dc:publisher>
-        <dc:subject>Crosswalk</dc:subject>
-        <dc:subject>Sword</dc:subject>
-        <dc:language>English</dc:language>
-        <dc:identifier>pubs:12345678</dc:identifier>
-        <dc:source>http://sword.digitalnest.com</dc:source>
-    </feed>
-    ```
----
-5. #### Add new work: DC metadata and file in zip 
+4. #### Add new work: DC metadata and file in zip (binary)
     METHOD
     ```
     POST binary data
@@ -255,7 +210,93 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     </feed>
     ```
 ---
-6. #### Get work with file and metadata
+5. #### Add new work: Metadata and file in bagit zip file (binary)
+    METHOD
+    ```
+    POST binary data
+    ```
+    ENDPOINT  
+    ```
+    /sword/collections/[collection_id]/works
+    Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works
+    ```
+    HEADERS
+    ```
+    Content-Type: application/zip
+    Packaging: http://purl.org/net/sword/package/BagIt
+    Content-Disposition: attachment; filename=testPackage1InBagit.zip
+    Content-MD5: c058e3a3eba263df481ebf69ba2305f7
+    ```
+    BODY<br/>
+    binary file [zip file of testPackageInBagit](https://github.com/CottageLabs/willow_sword/tree/master/spec/fixtures/testPackageInBagit). The data should contain a metadata file called _metadata.xml_
+
+    CURL REQUEST
+    ```
+    curl --request POST \
+      --url https://hyrax.digitalnest.co.uk/sword/collections/default/works \
+      --header 'Content-Disposition: attachment; filename=testPackage1InBagit.zip' \
+      --header 'Content-MD5: c058e3a3eba263df481ebf69ba2305f7' \
+      --header 'Content-Type: application/zip' \
+      --header 'Packaging: http://purl.org/net/sword/package/BagIt' \
+      --data-binary @testPackageInBagit.zip
+
+    ```
+    EXAMPLE RESPONSE
+    ```
+    201 Created
+
+    <feed xmlns="http://www.w3.org/2005/Atom">
+      <title>Test record 1</title>
+      <content rel="src" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s"/>
+      <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets"/>
+    </feed>
+    ```
+---
+6. #### Get work with only metadata 
+    METHOD
+    ```
+    GET
+    ```
+    ENDPOINT  
+    ```
+    /sword/collections/[collection_id]/works/[work_id]
+    Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works/jm214p12r
+    ```
+    HEADERS
+    ```
+    ```
+    BODY
+    ```
+    ```
+    CURL REQUEST
+    ```
+    curl --request GET \
+      --url https://hyrax.digitalnest.co.uk/sword/collections/default/works/jm214p12r
+    ```
+    EXAMPLE RESPONSE
+    ```
+    200 OK
+
+    <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+        <title>Title, Test record with only metadata</title>
+        <content rel="src" href="http://hyrax.digitalnest.co.uk/sword/collections/col1/works/jm214p12r"/>
+        <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/col1/works/jm214p12r/file_sets"/>
+        <dc:title>Title</dc:title>
+        <dc:title>Test record with only metadata</dc:title>
+        <dc:creator>Anusha</dc:creator>
+        <dc:contributor>The dublin core generator</dc:contributor>
+        <dc:description>This is a test dc record to test the dc crosswalk and creation of a metadata only record</dc:description>
+        <dc:license>https://creativecommons.org/licenses/by/4.0/</dc:license>
+        <dc:publisher>Digital Nest</dc:publisher>
+        <dc:subject>Crosswalk</dc:subject>
+        <dc:subject>Sword</dc:subject>
+        <dc:language>English</dc:language>
+        <dc:identifier>pubs:12345678</dc:identifier>
+        <dc:source>http://sword.digitalnest.com</dc:source>
+    </feed>
+    ```
+---
+7. #### Get work with file and metadata
     METHOD
     ```
     GET
@@ -305,7 +346,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     </feed>
     ```
 ---
-7. #### Get work that doesn't exist 
+8. #### Get work that doesn't exist 
     METHOD
     ```
     GET
@@ -342,49 +383,45 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     </sword:error>
     ```
 ---
-8. #### Add new work: Metadata and file in bagit zip file 
+9. #### Get file metadata    
+    Note: Returns metadata for file set in work    
     METHOD
     ```
-    POST binary data
+    GET
     ```
     ENDPOINT  
     ```
-    /sword/collections/[collection_id]/works
-    Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works
+    /sword/collections/[collection_id]/works/[work_id]/file_sets/[file_set_id]
+    Example: http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets/73666450z
     ```
+    NOTE <br/>
+    No check is done to the collection id or work id. Just the file set id needs to exist
+
     HEADERS
     ```
-    Content-Type: application/zip
-    Packaging: http://purl.org/net/sword/package/BagIt
-    Content-Disposition: attachment; filename=testPackage1InBagit.zip
-    Content-MD5: c058e3a3eba263df481ebf69ba2305f7
     ```
-    BODY<br/>
-    binary file [zip file of testPackageInBagit](https://github.com/CottageLabs/willow_sword/tree/master/spec/fixtures/testPackageInBagit). The data should contain a metadata file called _metadata.xml_
-
+    BODY
+    ```
+    ```
     CURL REQUEST
     ```
-    curl --request POST \
-      --url https://hyrax.digitalnest.co.uk/sword/collections/default/works \
-      --header 'Content-Disposition: attachment; filename=testPackage1InBagit.zip' \
-      --header 'Content-MD5: c058e3a3eba263df481ebf69ba2305f7' \
-      --header 'Content-Type: application/zip' \
-      --header 'Packaging: http://purl.org/net/sword/package/BagIt' \
-      --data-binary @testPackageInBagit.zip
-
+    curl --request GET \
+      --url https://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets/73666450z
     ```
     EXAMPLE RESPONSE
     ```
-    201 Created
+    200 OK
 
-    <feed xmlns="http://www.w3.org/2005/Atom">
-      <title>Test record 1</title>
-      <content rel="src" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s"/>
-      <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets"/>
+    <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+        <title>Swordv2Spec.pdf</title>
+        <content rel="src" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets/73666450z"/>
+        <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets/73666450z"/>
+        <dc:title>Swordv2Spec.pdf</dc:title>
+        <dc:creator>batchuser@example.com</dc:creator>
     </feed>
     ```
 ---
-9. #### Add file to existing work    
+10. #### Add file to existing work (binary)    
     Note: creates new file set with file and associates it to work
     METHOD
     ```
@@ -438,45 +475,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     </feed>
     ```
 ---
-10. #### Get file metadata    
-    Note: Returns metadata for file set in work    
-    METHOD
-    ```
-    GET
-    ```
-    ENDPOINT  
-    ```
-    /sword/collections/[collection_id]/works/[work_id]/file_sets/[file_set_id]
-    Example: http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets/73666450z
-    ```
-    NOTE <br/>
-    No check is done to the collection id or work id. Just the file set id needs to exist
-
-    HEADERS
-    ```
-    ```
-    BODY
-    ```
-    ```
-    CURL REQUEST
-    ```
-    curl --request GET \
-      --url https://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets/73666450z
-    ```
-    EXAMPLE RESPONSE
-    ```
-    200 OK
-
-    <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dc="http://purl.org/dc/elements/1.1/">
-        <title>Swordv2Spec.pdf</title>
-        <content rel="src" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets/73666450z"/>
-        <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets/73666450z"/>
-        <dc:title>Swordv2Spec.pdf</dc:title>
-        <dc:creator>batchuser@example.com</dc:creator>
-    </feed>
-    ```
----
-11. #### update file metadata    
+11. #### update file metadata (binary)    
     Note: Updates metadata of file set     
     METHOD
     ```
