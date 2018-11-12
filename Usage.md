@@ -67,7 +67,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
         </workspace>
     </service>
     ```
----
+    ---
 2. #### Get collection 
     METHOD
     ```
@@ -121,8 +121,8 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
       </entry>
     </feed>
     ```
----
-3. #### Add new work: Metadata only (binary) 
+   ---
+3. #### Add new work: Metadata only (binary)     
     METHOD
     ```
     POST binary data
@@ -167,8 +167,8 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
       <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/jm214p12r/file_sets"/>
     </feed>
     ```
----
-4. #### Add new work: Metadata only (form-data) 
+    ---
+3. #### Add new work: Metadata only (form-data)     
     METHOD
     ```
     POST binary data
@@ -208,7 +208,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     </feed>
 
     ```
----
+    ---
 4. #### Add new work: DC metadata and file in zip (binary)
     METHOD
     ```
@@ -252,7 +252,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
       <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/2z10wq20d/file_sets"/>
     </feed>
     ```
----
+    ---
 5. #### Add new work: Metadata and file in bagit zip file (binary)
     METHOD
     ```
@@ -294,7 +294,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
       <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets"/>
     </feed>
     ```
----
+    ---
 6. #### Get work with only metadata 
     METHOD
     ```
@@ -338,7 +338,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
         <dc:source>http://sword.digitalnest.com</dc:source>
     </feed>
     ```
----
+    ---
 7. #### Get work with file and metadata
     METHOD
     ```
@@ -388,7 +388,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
         <dc:source>http://sword.digitalnest.com</dc:source>
     </feed>
     ```
----
+    ---
 8. #### Get work that doesn't exist 
     METHOD
     ```
@@ -425,7 +425,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
       <sword:treatment>processing failed</sword:treatment>
     </sword:error>
     ```
----
+    ---
 9. #### Get file metadata    
     Note: Returns metadata for file set in work    
     METHOD
@@ -463,7 +463,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
         <dc:creator>batchuser@example.com</dc:creator>
     </feed>
     ```
----
+    ---
 10. #### Add file to existing work (binary)    
     Note: creates new file set with file and associates it to work
     METHOD
@@ -517,7 +517,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
         </entry>
     </feed>
     ```
----
+    ---
 11. #### update file metadata (binary)    
     Note: Updates metadata of file set     
     METHOD
