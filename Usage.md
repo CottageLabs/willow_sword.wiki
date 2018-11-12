@@ -8,6 +8,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
 1. [Get service document](#get-service-document)
 2. [Get collection](#get-collection)
 3. [Add new work: metadata only (binary)](#add-new-work-metadata-only-binary)
+3b. [Add new work: Metadata only (form-data)](#add-new-work-metadata-only-form-data)
 4. [Add new work: DC metadata and file in zip (binary)](#add-new-work-dc-metadata-and-file-in-zip-binary)
 5. [Add new work: Metadata and file in bagit zip file (binary)](#add-new-work-metadata-and-file-in-bagit-zip-file-binary)
 6. [Get work with only metadata](#get-work-with-only-metadata)
@@ -164,6 +165,47 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
       <content rel="src" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/jm214p12r"/>
       <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/jm214p12r/file_sets"/>
     </feed>
+    ```
+---
+3b. #### Add new work: Metadata only (form-data) 
+    METHOD
+    ```
+    POST binary data
+    ```
+    ENDPOINT  
+    ```
+    /sword/collections/[collection_id]/works
+    Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works
+    ```
+    NOTE <br/>
+    The collection need not exist. The work is not added to the collection. No check is done to the collection id.
+
+    HEADERS
+    ```
+    In-Progress: false
+    On-Behalf-Of: hyrax@testinstance
+    ```
+    Field name: atom<br/>
+    Field value: file [dc.xml](https://github.com/CottageLabs/willow_sword/blob/master/spec/fixtures/dc.xml) or xml data as string 
+
+    CURL REQUEST
+    ```
+    curl --request POST \
+      --url https://hyrax.digitalnest.co.uk/sword/collections/default/works \
+      --header 'In-Progress: false' \
+      --header 'On-Behalf-Of: hyrax@testinstance' \
+      -F atom=@dc.xml
+    ```
+    EXAMPLE RESPONSE
+    ```
+    201 Created
+
+    <feed xmlns="http://www.w3.org/2005/Atom">
+      <title>Test record with only metadata</title>
+      <content rel="src" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/ft848q60n"/>
+      <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/ft848q60n/file_sets"/>
+    </feed>
+
     ```
 ---
 4. #### Add new work: DC metadata and file in zip (binary)
