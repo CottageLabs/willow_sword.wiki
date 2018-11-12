@@ -14,7 +14,9 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     1. [Add new work: DC metadata and file in zip (binary)](#add-new-work-dc-metadata-and-file-in-zip-binary)
     2. [Add new work: DC metadata and zip payload (form-data)](#Add-new-work-dc-metadata-and-zip-payload-form-data)
     3. [Add new work: zip payload with file and metadata (form-data)](#add-new-work-zip-payload-with-file-and-metadata-form-data)
-5. [Add new work: Metadata and file in bagit zip file (binary)](#add-new-work-metadata-and-file-in-bagit-zip-file-binary)
+5. Add new work: Metadata and file in bagit zip file
+    1. [Add new work: Metadata and file in bagit zip file (binary)](#add-new-work-metadata-and-file-in-bagit-zip-file-binary)
+    2. [Add new work: payload containing metadata and file in bagit zip (form-data)](#add-new-work-payload-containing-metadata-and-file-in-bagit-zip-form-data)
 6. [Get work with only metadata](#get-work-with-only-metadata)
 7. [Get work with file and metadata](#get-work-with-file-and-metadata)
 8. [Get work that doesn't exist ](#get-work-that-doesnt-exist)
@@ -350,48 +352,95 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
         </feed>
         ```
         ---
-5. #### Add new work: Metadata and file in bagit zip file (binary)
-    METHOD
-    ```
-    POST binary data
-    ```
-    ENDPOINT  
-    ```
-    /sword/collections/[collection_id]/works
-    Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works
-    ```
-    HEADERS
-    ```
-    Content-Type: application/zip
-    Packaging: http://purl.org/net/sword/package/BagIt
-    Content-Disposition: attachment; filename=testPackage1InBagit.zip
-    Content-MD5: c058e3a3eba263df481ebf69ba2305f7
-    ```
-    BODY<br/>
-    binary file [zip file of testPackageInBagit](https://github.com/CottageLabs/willow_sword/tree/master/spec/fixtures/testPackageInBagit). The data should contain a metadata file called _metadata.xml_
+5. #### Add new work: Metadata and file in bagit zip file
+    1. #### Add new work: Metadata and file in bagit zip file (binary)
+        METHOD
+        ```
+        POST binary data
+        ```
+        ENDPOINT  
+        ```
+        /sword/collections/[collection_id]/works
+        Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works
+        ```
+        HEADERS
+        ```
+        Content-Type: application/zip
+        Packaging: http://purl.org/net/sword/package/BagIt
+        Content-Disposition: attachment; filename=testPackage1InBagit.zip
+        Content-MD5: c058e3a3eba263df481ebf69ba2305f7
+        ```
+        BODY<br/>
+        binary file [zip file of testPackageInBagit](https://github.com/CottageLabs/willow_sword/tree/master/spec/fixtures/testPackageInBagit). 
 
-    CURL REQUEST
-    ```
-    curl --request POST \
-      --url https://hyrax.digitalnest.co.uk/sword/collections/default/works \
-      --header 'Content-Disposition: attachment; filename=testPackage1InBagit.zip' \
-      --header 'Content-MD5: c058e3a3eba263df481ebf69ba2305f7' \
-      --header 'Content-Type: application/zip' \
-      --header 'Packaging: http://purl.org/net/sword/package/BagIt' \
-      --data-binary @testPackageInBagit.zip
+        NOTE<br/>
+        The data should contain a metadata file called _metadata.xml_
 
-    ```
-    EXAMPLE RESPONSE
-    ```
-    201 Created
+        CURL REQUEST
+        ```
+        curl --request POST \
+          --url https://hyrax.digitalnest.co.uk/sword/collections/default/works \
+          --header 'Content-Disposition: attachment; filename=testPackage1InBagit.zip' \
+          --header 'Content-MD5: c058e3a3eba263df481ebf69ba2305f7' \
+          --header 'Content-Type: application/zip' \
+          --header 'Packaging: http://purl.org/net/sword/package/BagIt' \
+          --data-binary @testPackageInBagit.zip
 
-    <feed xmlns="http://www.w3.org/2005/Atom">
-      <title>Test record 1</title>
-      <content rel="src" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s"/>
-      <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets"/>
-    </feed>
-    ```
-    ---
+        ```
+        EXAMPLE RESPONSE
+        ```
+        201 Created
+
+        <feed xmlns="http://www.w3.org/2005/Atom">
+          <title>Test record 1</title>
+          <content rel="src" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s"/>
+          <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets"/>
+        </feed>
+        ```
+        ---
+    2. #### Add new work: payload containing metadata and file in bagit zip (form-data)
+        METHOD
+        ```
+        POST multi-part form data
+        ```
+        ENDPOINT  
+        ```
+        /sword/collections/[collection_id]/works
+        Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works
+        ```
+        HEADERS
+        ```
+        Packaging: http://purl.org/net/sword/package/BagIt
+        Content-Disposition: attachment; filename=testPackage1InBagit.zip
+        Content-MD5: c058e3a3eba263df481ebf69ba2305f7
+        ```
+        FIELDS<br/>
+        Field name: payload <br/>
+        Field value: file [zip file of testPackageInBagit](https://github.com/CottageLabs/willow_sword/tree/master/spec/fixtures/testPackageInBagit).
+
+        NOTE<br/>
+        The data should contain a metadata file called _metadata.xml_
+
+        CURL REQUEST
+        ```
+        curl --request POST \
+          --url https://hyrax.digitalnest.co.uk/sword/collections/default/works \
+          --header 'Content-MD5: 572371fa2ce9e371fbfb87477f8318ec' \
+          --header 'Packaging: http://purl.org/net/sword/package/BagIt' \
+          -F payload=@testPackage2InBagit.zip
+
+        ```
+        EXAMPLE RESPONSE
+        ```
+        201 Created
+
+        <feed xmlns="http://www.w3.org/2005/Atom">
+          <title>Test record 1</title>
+          <content rel="src" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s"/>
+          <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets"/>
+        </feed>
+        ```
+        ---
 6. #### Get work with only metadata 
     METHOD
     ```
