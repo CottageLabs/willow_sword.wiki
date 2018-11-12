@@ -194,7 +194,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
         ```
 
         FIELDS <br/>
-        Field name: atom<br/>
+        Field name: metadata<br/>
         Field value: file [dc.xml](https://github.com/CottageLabs/willow_sword/blob/master/spec/fixtures/dc.xml) or xml data as string 
 
         CURL REQUEST
@@ -203,7 +203,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
           --url https://hyrax.digitalnest.co.uk/sword/collections/default/works \
           --header 'In-Progress: false' \
           --header 'On-Behalf-Of: hyrax@testinstance' \
-          -F atom=@dc.xml
+          -F metadata=@dc.xml
         ```
         EXAMPLE RESPONSE
         ```
@@ -280,7 +280,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
         On-Behalf-Of: hyrax@testinstance
         ```
         FIELDS<br/>
-        Field name: atom <br/>
+        Field name: metadata <br/>
         Field value: file dc.xml or xml data as string <br/><br/>
         Field name: payload<br/>
         Field value: file [testpackage.zip](https://github.com/CottageLabs/willow_sword/blob/master/spec/fixtures/testPackage.zip).
@@ -294,7 +294,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
           --url https://hyrax.digitalnest.co.uk/sword/collections/default/works/ \
           --header 'In-Progress: false' \
           --header 'On-Behalf-Of: hyrax@testinstance' \
-          -F atom=@testPackage2b/metadata.xml \
+          -F metadata=@testPackage2b/metadata.xml \
           -F payload=@testPackage2b.zip
 
         ```
