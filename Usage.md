@@ -44,7 +44,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
         </workspace>
     </service>
     ```
-
+---
 2. **GET** Hyrax get collection 
     ```
     /sword/collections/[collection_id] 
@@ -93,7 +93,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
       </entry>
     </feed>
     ```
-
+---
 3.  **POST** Hyrax new work - metadata only 
     ```
     /sword/collections/[collection_id]/works
@@ -134,7 +134,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
       <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/jm214p12r/file_sets"/>
     </feed>
     ```
-
+---
 4. **GET** Hyrax get work with only metadata 
     ```
     /sword/collections/[collection_id]/works/[work_id]
@@ -173,7 +173,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
         <dc:source>http://sword.digitalnest.com</dc:source>
     </feed>
     ```
-
+---
 5. **POST** Hyrax new work - DC metadata and file in zip 
     ```
     /sword/collections/[collection_id]/works
@@ -212,7 +212,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
       <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/2z10wq20d/file_sets"/>
     </feed>
     ```
-
+---
 6. **GET** Hyrax get work 
     ```
     /sword/collections/[collection_id]/works/[work_id]
@@ -257,7 +257,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
         <dc:source>http://sword.digitalnest.com</dc:source>
     </feed>
     ```
-
+---
 7. **GET**  Hyrax get work that doesn't exist 
     ```
     /sword/collections/[collection_id]/works/[work_id]
@@ -289,7 +289,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
       <sword:treatment>processing failed</sword:treatment>
     </sword:error>
     ```
-
+---
 8. **POST** Hyrax new work - binary deposit with a bagit zip file 
     ```
     /sword/collections/[collection_id]/works
@@ -326,7 +326,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
       <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets"/>
     </feed>
     ```
-
+---
 9. **POST** Hyrax add file to existing work <br/>
     Note: creates new file set with file and associates it to work
     ```
@@ -375,7 +375,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
         </entry>
     </feed>
     ```
-
+---
 10. **GET**  Hyrax get file set metadata for file set in work
     ```
     /sword/collections/[collection_id]/works/[work_id]/file_sets/[file_set_id]
@@ -407,7 +407,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
         <dc:creator>batchuser@example.com</dc:creator>
     </feed>
     ```
-
+---
 11. **PUT** Hyrax update file set metadata
     ```
     /sword/collections/[collection_id]/works/[work_id]/file_sets/file_set_id
@@ -438,3 +438,4 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     ```
     200 OK
     ```
+---
