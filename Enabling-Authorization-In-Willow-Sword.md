@@ -12,8 +12,9 @@
     bundle exec rails db:migrate
     ```
 
-3. Allow users to use Sword 
-    Generate an api key for users to whom you would like to grant access to the sword endpoint. For example
+3. Generate an api key for all required user account
+
+    For users to whom you wish to grant access to the sword endpoint, generate an api key for their user accounts. For example
     ```
     require 'securerandom'
     u = User.find_by_email('hyrax@testinstance')
@@ -21,8 +22,10 @@
     u.save!
     ```
 
-4. 
+4. Ask users to add the Api-key header in all their requests to sword
 
-, using the Api-key header, 
+    All requests to the sword endpoint needs to also have the api key in the header. If not they will receive a HTTP 301 error
+
+    The header to include is `Api-key` containing the value of the key. The documentation on [usage](https://github.com/CottageLabs/willow_sword/wiki/Usage) has details and an example. 
 
 
