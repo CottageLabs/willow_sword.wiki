@@ -22,7 +22,8 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
 8. [Get work that doesn't exist ](#get-work-that-doesnt-exist)
 9. [Get file metadata](#get-file-metadata)
 10. [Add file to existing work (binary)](#add-file-to-existing-work-binary)
-11. [update file metadata (binary)](#update-file-metadata-binary)
+11. [Update file metadata (binary)](#update-file-metadata-binary)
+12. [Authorizing sword requests](#authorizing-sword-requests)
 
 ### Sword Calls
 
@@ -664,7 +665,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     </feed>
     ```
     ---
-11. #### update file metadata (binary)    
+11. #### Update file metadata (binary)    
     Note: Updates metadata of file set     
     METHOD
     ```
@@ -700,4 +701,101 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     ```
     200 OK
     ```
----
+    ---
+12. #### Authorizing sword requests    
+
+    If the sword engine in configured to authorize sword requests, in order to interact with all of the above sword end points, the `Api-key` header must be included in the header along with any other headers needed or recommended by the sword specification. 
+
+    An example request is shown below to get the service document
+Get service document
+
+    METHOD
+    ```
+    GET
+    ```
+
+    ENDPOINT    
+    ```
+    /sword/service_document
+    Example: https://hyrax.digitalnest.co.uk/sword/service_document
+    ```
+
+    HEADERS
+    ```
+    Content-Type: application/xml
+    Api-key: 4d69516e-c7f8-4cff-b611-add6079180dc
+    ```
+
+    The curl request for the service document would now be
+
+    CURL REQUEST
+    ```
+    curl --request GET \
+      --url https://hyrax.digitalnest.co.uk/sword/service_document \
+      --header 'Content-Type: application/xml' \
+      --header 'Api-key:4d69516e-c7f8-4cff-b611-add6079180dc'
+    ```
+
+    EXAMPLE RESPONSE
+    ```
+    200 OK
+
+    <service xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:sword="http://purl.org/net/sword/terms/" xmlns="http://www.w3.org/2007/app">
+        <sword:version>2.0</sword:version>
+        <workspace collections="1">
+            <atom:title>Hyrax Sword V2 server</atom:title>
+            <collection href="http://hyrax.digitalnest.co.uk/sword/collections/default">
+                <atom:title>Default collection</atom:title>
+                <accept>*/*</accept>
+                <accept alternate="multipart-related">*/*</accept>
+                <sword:collectionPolicy>TODO: Collection Policy</sword:collectionPolicy>
+                <dcterms:abstract></dcterms:abstract>
+                <sword:mediation>true</sword:mediation>
+                <sword:treatment>TODO: Treatment description</sword:treatment>
+                <sword:acceptPackaging>http://purl.org/net/sword/package/SimpleZip</sword:acceptPackaging>
+                <sword:acceptPackaging>http://purl.org/net/sword/package/BagIt</sword:acceptPackaging>
+                <sword:acceptPackaging>http://purl.org/net/sword/package/Binary</sword:acceptPackaging>
+            </collection>
+        </workspace>
+    </service>
+    ```
+
+    NOTE 
+
+
+    If you do not include the api-key, you will receive a HTTP 301 response with the error message *Not authorized. API key not available.*
+
+    Similarly, if the api-key is incorrect, you will receive a HTTP 301 response with the error message *Not authorized. API key not found.*
+
+    For example, when repeating the same call as above, but with an incorrect api key
+
+    CURL REQUEST
+    ```
+    curl --request GET \
+         --url https://hyrax.digitalnest.co.uk/sword/service_document \
+         --header 'Content-Type: application/xml' \
+         --header 'Api-key:4d69516e-c7f8-4cff-b611'
+    ```
+    
+    EXAMPLE RESPONSE
+    ```
+    403 Forbidden
+
+    <sword:error 
+      xmlns:sword="http://purl.org/net/sword/" 
+      xmlns:arxiv="http://arxiv.org/schemas/atom" 
+      xmlns="http://www.w3.org/2005/Atom" 
+      href="http://purl.org/net/sword/error/TargetOwnerUnknown">
+      <author>
+        <name>Sword v2 server</name>
+      </author>
+      <title>ERROR</title>
+      <updated>2018-11-13T01:53:15Z</updated>
+      <generator uri="https://example.org/sword-app/" version="0.1">
+        sword@example.org
+      </generator>
+      <summary>Not authorized. API key not found.</summary>
+      <sword:treatment>processing failed</sword:treatment>
+    </sword:error>
+    ```
+    ----
