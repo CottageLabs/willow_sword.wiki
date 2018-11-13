@@ -26,6 +26,6 @@
 
     All requests to the sword endpoint needs to also have the api key in the header. If not they will receive a HTTP 301 error
 
-    The header to include is `Api-key` containing the value of the key. The documentation on [usage](https://github.com/CottageLabs/willow_sword/wiki/Usage) has details and an example. 
+    The header to include is `Api-key` containing the value of the key. The [usage](https://github.com/CottageLabs/willow_sword/wiki/Usage#authorizing-sword-requests) documentation has details. 
 
 
