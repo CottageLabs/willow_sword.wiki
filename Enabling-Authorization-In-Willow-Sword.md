@@ -8,7 +8,7 @@
 
     The user model in your rails application needs the column api_key to store the api keys. Run a rails migration to add this column and then migrate the database
     ```
-    bundle exec rails generate migration add_api_key_to_users api_key:string
+    bundle exec rails generate migration add_api_key_to_users api_key:string:index
     bundle exec rails db:migrate
     ```
 
