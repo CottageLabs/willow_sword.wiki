@@ -2,7 +2,7 @@
 
 1. Enable the feature
 
-    Enable this feature by setting `config.authorize_request = true` in your sword config file. See [configuration options](https://github.com/CottageLabs/willow_sword/wiki/Configuring-willow-sword).
+    Enable this feature by setting `config.authorize_request = true` in your sword config file. By default, this feature is not enabled. See [configuration options](https://github.com/CottageLabs/willow_sword/wiki/Configuring-willow-sword).
 
 2. Add api_key to the user model
 
