@@ -24,7 +24,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
 10. [Add file to existing work (binary)](#add-file-to-existing-work-binary)
 11. [Update file metadata (binary)](#update-file-metadata-binary)
 12. [Authorizing sword requests](#authorizing-sword-requests)
-13. Update work (#update-work)
+13. [Update work](#update-work)
 
 ### Sword Calls
 
