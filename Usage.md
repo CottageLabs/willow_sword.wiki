@@ -24,6 +24,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
 10. [Add file to existing work (binary)](#add-file-to-existing-work-binary)
 11. [Update file metadata (binary)](#update-file-metadata-binary)
 12. [Authorizing sword requests](#authorizing-sword-requests)
+13. Update work (#update-work)
 
 ### Sword Calls
 
@@ -798,4 +799,29 @@ Get service document
       <sword:treatment>processing failed</sword:treatment>
     </sword:error>
     ```
+    ----
+13. #### Update work
+    METHOD
+    ```
+    PUT binary data or multi-part
+    ```
+    ENDPOINT  
+    ```
+    /sword/collections/[collection_id]/works/[work_id]
+    Example: https://hyrax.digitalnest.co.uk/sword/collections/col1/works/5425k968s
+    ```
+    HEADERS
+    ```  
+    Same as the headers in create requests.
+    ```
+    CURL REQUEST
+    ```
+    Apart from changing the method from POST to PUT,
+    everything else is the same as creating a record 
+    ```
+    NOTE <br/>
+    If there is a metadata file, the metadata is updated. If there is a payload, the file gets added to the work. It will not update any existing file. When updating, you need not include a metadata.xml file.
+
+    Both binary data and multi-part data formats can be used for performing updates.
+
     ----
