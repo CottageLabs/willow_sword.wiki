@@ -288,7 +288,8 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
         Field value: file [testpackage.zip](https://github.com/CottageLabs/willow_sword/blob/master/spec/fixtures/testPackage.zip).
 
         NOTE <br/>
-        If the zip file contains a metadata file called _metadata.xml_, it will overwrite the metadata sent with the form.
+        If the zip file contains a metadata file called _metadata.xml_, it will overwrite the metadata sent with the form. <br/>
+        If the zip file contains a bag, it should contain a file called _metadata.xml_. The metadata sent with the metadata field will be ignored.
 
         CURL REQUEST
         ```
