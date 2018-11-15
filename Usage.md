@@ -10,9 +10,9 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
 3. Add new work: metadata only
     1. [Add new work: metadata only (binary)](#add-new-work-metadata-only-binary)
     2. [Add new work: Metadata only (form-data)](#add-new-work-metadata-only-form-data)
-4. Add new work: DC metadata and file in zip
-    1. [Add new work: DC metadata and file in zip (binary)](#add-new-work-dc-metadata-and-file-in-zip-binary)
-    2. [Add new work: DC metadata and zip payload (form-data)](#Add-new-work-dc-metadata-and-zip-payload-form-data)
+4. Add new work: zip file with metadata and file
+    1. [Add new work: zip file with metadata and file (binary)](#add-new-work-zip-file-with-metadata-and-file-binary)
+    2. [Add new work: metadata and zip payload (form-data)](#Add-new-work-metadata-and-zip-payload-form-data)
     3. [Add new work: zip payload with file and metadata (form-data)](#add-new-work-zip-payload-with-file-and-metadata-form-data)
 5. Add new work: Metadata and file in bagit zip file
     1. [Add new work: Metadata and file in bagit zip file (binary)](#add-new-work-metadata-and-file-in-bagit-zip-file-binary)
@@ -85,7 +85,8 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     /sword/collections/[collection_id] 
     Example: https://hyrax.digitalnest.co.uk/sword/collections/default
     ```
-    Note: If not supporting collections use _default_ as id <br/>
+    Note<br/>
+    If not supporting collections use _default_ as id <br/>
     HEADERS
     ```
     Content-Type: application/xml
@@ -217,8 +218,8 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
           <link rel="edit" href="http://hyrax.digitalnest.co.uk/sword/collections/default/works/ft848q60n/file_sets"/>
         </feed>
         ```
-4. Add new work: DC metadata and file in zip    
-    1. #### Add new work: DC metadata and file in zip (binary)
+4. Add new work: Zip file with metadata and file    
+    1. #### Add new work: Zip file with metadata and file (binary)
         METHOD
         ```
         POST binary data
@@ -266,7 +267,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
         ```
         ---
 
-    2. #### Add new work: DC metadata and zip payload (form-data)
+    2. #### Add new work: metadata and zip payload (form-data)
         METHOD
         ```
         POST multi-part form data
@@ -283,13 +284,12 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
         ```
         FIELDS<br/>
         Field name: metadata <br/>
-        Field value: file dc.xml or xml data as string <br/><br/>
+        Field value: file metadata.xml or xml data as string <br/><br/>
         Field name: payload<br/>
         Field value: file [testpackage.zip](https://github.com/CottageLabs/willow_sword/blob/master/spec/fixtures/testPackage.zip).
 
         NOTE <br/>
         If the zip file contains a metadata file called _metadata.xml_, it will overwrite the metadata sent with the form. <br/>
-        If the zip file contains a bag, it should contain a file called _metadata.xml_. The metadata sent with the metadata field will be ignored.
 
         CURL REQUEST
         ```
@@ -333,7 +333,8 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
         Field value: file [testpackage.zip](https://github.com/CottageLabs/willow_sword/blob/master/spec/fixtures/testPackage.zip).<br/>
 
         NOTE <br/>
-        The zip file should contain a metadata file called metadata.xml
+        The zip file should contain a metadata file called metadata.xml <br/>
+        If any metadata is sent with the form, it will be ignored.
 
         CURL REQUEST
         ```
@@ -576,7 +577,9 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     ```
     ---
 9. #### Get file metadata    
-    Note: Returns metadata for file set in work    
+    Note<br/>
+    Returns metadata for file set in work   
+ 
     METHOD
     ```
     GET
@@ -614,7 +617,9 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     ```
     ---
 10. #### Add file to existing work (binary)    
-    Note: creates new file set with file and associates it to work
+    NOTE<br/>
+    A new file set is created with the file and associated to the work
+
     METHOD
     ```
     POST binary data
@@ -668,7 +673,9 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
     ```
     ---
 11. #### Update file metadata (binary)    
-    Note: Updates metadata of file set     
+    Note<br/>
+    The file set metadata is updated
+
     METHOD
     ```
     PUT binary data
@@ -762,9 +769,7 @@ Get service document
     </service>
     ```
 
-    NOTE 
-
-
+    NOTE <br/>
     If you do not include the api-key, you will receive a HTTP 301 response with the error message *Not authorized. API key not available.*
 
     Similarly, if the api-key is incorrect, you will receive a HTTP 301 response with the error message *Not authorized. API key not found.*
