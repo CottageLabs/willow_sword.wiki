@@ -289,7 +289,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
         Field value: file [testpackage.zip](https://github.com/CottageLabs/willow_sword/blob/master/spec/fixtures/testPackage.zip).
 
         NOTE <br/>
-        If the zip file contains a metadata file called _metadata.xml_, it will overwrite the metadata sent with the form. <br/>
+        If the zip file contains a metadata file called _metadata.xml_, it will overwrite the metadata sent with the form.
 
         CURL REQUEST
         ```
@@ -333,8 +333,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
         Field value: file [testpackage.zip](https://github.com/CottageLabs/willow_sword/blob/master/spec/fixtures/testPackage.zip).<br/>
 
         NOTE <br/>
-        The zip file should contain a metadata file called metadata.xml <br/>
-        If any metadata is sent with the form, it will be ignored.
+        The zip file should contain a metadata file called metadata.xml 
 
         CURL REQUEST
         ```
@@ -378,7 +377,7 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
         binary file [zip file of testPackageInBagit](https://github.com/CottageLabs/willow_sword/tree/master/spec/fixtures/testPackageInBagit). 
 
         NOTE<br/>
-        The data should contain a metadata file called _metadata.xml_
+        The data should contain a metadata file called _metadata.xml_ 
 
         CURL REQUEST
         ```
@@ -423,7 +422,8 @@ Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDPro
         Field value: file [zip file of testPackageInBagit](https://github.com/CottageLabs/willow_sword/tree/master/spec/fixtures/testPackageInBagit).
 
         NOTE<br/>
-        The data should contain a metadata file called _metadata.xml_
+        The data should contain a metadata file called _metadata.xml_ <br/>
+        If any metadata is sent with the form metadata field, it will be ignored.
 
         CURL REQUEST
         ```
