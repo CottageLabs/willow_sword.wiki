@@ -3,7 +3,21 @@
 
 Reference: [Sword v2 profile](http://swordapp.github.io/SWORDv2-Profile/SWORDProfile.html)
 
-### Index
+### SUMMARY
+Sword engine supports the following: <br/>
+* POST, PUT and GET to create, edit and view a work <br/>
+* POST, PUT and GET to create, edit and view a file set <br/>
+* The metadata and payload can be sent either as a binary data or as multipart form data. 
+* The payload can be 
+    * any file
+    * a number of files in a zip
+    * or a number of files in a zip, organized in a bag.
+* When updating a file set, if there are multiple files, one is picked
+* If the metadata file (_metadata.xml_) is sent withthe form and in the zipped payload,
+    * The metadata sent with the form data is used over that found in the zip file
+    * The metadata included in the bag is used and the form metadata is ignored
+
+### Contents
 
 1. [Get service document](#get-service-document)
 2. [Get collection](#get-collection)
