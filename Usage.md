@@ -156,9 +156,10 @@ Sword engine supports the following: <br/>
         Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works
         ```
         NOTE <br/>
-        The collection need not exist. The work is not added to the collection. No check is done to the collection id.
+        The collection need not exist. The work is not added to the collection. No check is done to the collection id. <br/>
 
-        HEADERS
+        HEADERS <br/>
+        **Must include** the Content-Disposition header with the filename metadata.xml
         ```
         Content-Type: application/xml
         Packaging: application/atom+xml;type=entry
@@ -243,7 +244,8 @@ Sword engine supports the following: <br/>
         /sword/collections/[collection_id]/works
         Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works
         ```
-        HEADERS
+        HEADERS<br/>
+        **Must include** the Content-Disposition header with the filename. The extension must be _.zip_. <br/>
         ```
         Content-Type: application/zip
         Packaging: http://purl.org/net/sword/package/BagIt
@@ -380,7 +382,8 @@ Sword engine supports the following: <br/>
         /sword/collections/[collection_id]/works
         Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works
         ```
-        HEADERS
+        HEADERS<br/>
+        **Must include** the Content-Disposition header with the filename containing the extension _.zip_
         ```
         Content-Type: application/zip
         Packaging: http://purl.org/net/sword/package/BagIt
