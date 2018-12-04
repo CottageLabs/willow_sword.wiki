@@ -245,7 +245,7 @@ Sword engine supports the following: <br/>
         Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works
         ```
         HEADERS<br/>
-        **Must include** the Content-Disposition header with the filename. The extension must be _.zip_. <br/>
+        **Must include** the Content-Disposition header with the filename containing the extension _.zip_
         ```
         Content-Type: application/zip
         Packaging: http://purl.org/net/sword/package/BagIt
@@ -428,7 +428,8 @@ Sword engine supports the following: <br/>
         /sword/collections/[collection_id]/works
         Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works
         ```
-        HEADERS
+        HEADERS <br/>
+        **Must include** the Content-Disposition header with the filename containing the extension _.zip_
         ```
         Packaging: http://purl.org/net/sword/package/BagIt
         Content-Disposition: attachment; filename=testPackage1InBagit.zip
@@ -646,7 +647,8 @@ Sword engine supports the following: <br/>
     /sword/collections/[collection_id]/works/[work_id]/file_sets
     Example: https://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets
     ```
-    HEADERS
+    HEADERS <br/>
+    **Must include** the Content-Disposition header with the filename
     ```
     Content-Type: application/pdf
     Packaging: http://purl.org/net/sword/package/Binary
@@ -705,11 +707,12 @@ Sword engine supports the following: <br/>
     NOTE <br/>
     No check is done to the collection id or work id. Just the file set id needs to exist
 
-    HEADERS
+    HEADERS <br/>
+    **Must include** the Content-Disposition header with the filename metadata.xml
     ```
     Content-Type: application/xml
     Packaging: application/atom+xml;type=entry
-    Content-Disposition: attachment; filename=file_metadata.xml
+    Content-Disposition: attachment; filename=metadata.xml
     ```
     BODY<br/>
     binary file [file metadata in dublin core](https://github.com/CottageLabs/willow_sword/blob/master/spec/fixtures/dc.xml).
@@ -718,7 +721,7 @@ Sword engine supports the following: <br/>
     ```
     curl --request POST \
       --url https://hyrax.digitalnest.co.uk/sword/collections/default/works/5425k968s/file_sets \
-      --header 'Content-Disposition: attachment; filename=file_metadata.xml' \
+      --header 'Content-Disposition: attachment; filename=metadata.xml' \
       --header 'Content-Type: application/xml' \
       --header 'Packaging: application/atom+xml;type=entry'
       --data-binary @file_metadata.xml
